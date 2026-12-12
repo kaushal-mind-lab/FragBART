@@ -2,7 +2,7 @@
 Code to reproduce the numerical results underlying the paper. Code-only
 release -- see `DATA.md` for the data each stage needs.
 
-<img width="9785" height="7612" alt="fig_architecture" src="assets/fig_architecture.png" />
+<img width="9785" height="7612" alt="fig_architecture" src="assets/fig_architecture_v2.png" />
 
 
 

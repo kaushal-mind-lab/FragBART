@@ -1,0 +1,17 @@
+{
+  "moses": {
+    "commit": "96c77d52c688dcac8e2962d78965175e7824c48c",
+    "local_python_patch": "verification/patches/moses_2026-10-29.patch",
+    "patch_sha256": "3058cba439d00f53bd53740b90827643ef36ab6bfb8c9029c38978aff20fea4b"
+  },
+  "molgpt": {
+    "commit": "72ff33ae747c0a4908b822732019a66e965a595a",
+    "local_python_patch": "verification/patches/molgpt_2026-10-29.patch",
+    "patch_sha256": "f120d1662b437988f40a0546fca5c5de6760ba02f1711078231634b4f1faccad"
+  },
+  "guacamol_baselines": {
+    "commit": "ae43219c89d5db134028336243f508606d81995e",
+    "local_python_patch": "verification/patches/guacamol_baselines_2026-10-29.patch",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,39 @@
+diff --git a/train/train.py b/train/train.py
+index 3fc43b3..1944b6b 100644
+--- a/train/train.py
++++ b/train/train.py
+@@ -1,3 +1,8 @@
++import os
++# This comparison runs without external telemetry, including direct CLI
++# calls from a shell that inherited WANDB_MODE=online from another project.
++os.environ["WANDB_MODE"] = "disabled"
++
+ import pandas as pd
+ import argparse
+ from utils import set_seed
+@@ -55,7 +60,7 @@ if __name__ == '__main__':
+ 
+     set_seed(42)
+ 
+-    wandb.init(project="lig_gpt", name=args.run_name)
++    wandb.init(project="lig_gpt", name=args.run_name, mode="disabled")
+ 
+     data = pd.read_csv('datasets/' + args.data_name + '.csv')
+     data = data.dropna(axis=0).reset_index(drop=True)
+@@ -137,4 +142,15 @@ if __name__ == '__main__':
+                         tconf, train_dataset.stoi, train_dataset.itos)
+     df = trainer.train(wandb)
+ 
+-    df.to_csv(f'{args.run_name}.csv', index=False)
++    # PATCHED: with generate=False (our unconditional-generation config,
++    # matching train_guacamol.sh's first line), trainer.train() returns
++    # None -- confirmed directly (reproduced AttributeError: 'NoneType'
++    # object has no attribute 'to_csv'; this is a real bug in the
++    # upstream repo itself, not specific to our usage). The checkpoint
++    # is already saved by this point regardless, so only skip the
++    # optional generated-molecule CSV when there's no table to write.
++    if df is not None:
++        df.to_csv(f'{args.run_name}.csv', index=False)
++    else:
++        print(f'trainer.train() returned None (generate=False) -- no generation CSV to save; '
++              f'checkpoint was already saved to {tconf.ckpt_path}')

@@ -1,0 +1,21 @@
+# Install RDKit, PyTorch, and GuacaMol first; see README.md.
+--index-url https://download.pytorch.org/whl/cu130
+--extra-index-url https://pypi.org/simple
+
+torch==2.11.0
+transformers==4.52.1
+# RDKit and GuacaMol are installed separately.
+safe-mol==0.1.14
+pandas==2.3.3
+numpy==1.26.4
+scipy==1.15.3
+matplotlib==3.10.9
+Pillow==12.2.0
+fcd==1.2.2
+pyarrow==25.0.1
+pyyaml==6.0.3
+joblib==1.5.3
+tqdm==4.67.3
+tokenizers==0.21.4
+wandb==0.26.1  # hard import in 02_pretraining/6_pretrain.py
+selfies==2.2.0  # 04_main_comparison_table2/models/self_bart/{prepare_guacamol,generate_guacamol}.py

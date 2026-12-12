@@ -1,0 +1,6 @@
+mask_fraction,n_cases,masked_fragment_recovery,fragment_tanimoto,mean_masked_fragments_per_case,n_masked_fragments,n_invalid,whole_molecule_exact_safe,whole_molecule_graph_equivalent,fragment_recovery_ge_graph_equivalent
+0.15,500,0.0505,0.18066861774269682,1.57,785,40,0.0,0.002,True
+0.3,500,0.06439047619047619,0.2294968197025184,2.252,1126,39,0.0,0.002,True
+0.45,500,0.10364761904761904,0.2851963306466214,2.846,1423,24,0.0,0.0,True
+0.6,500,0.11314761904761904,0.3158668063964152,3.39,1695,10,0.002,0.002,True
+0.75,500,0.1854105339105339,0.42820165366961793,4.138,2069,4,0.004,0.004,True

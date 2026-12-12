@@ -1,0 +1,22 @@
+{
+  "condition": "temperature_1.0_top_p_1.0_top_k_50_max_length_202_batch_256",
+  "fragbart_configuration": "FragBART (0.60,0.75)",
+  "models": [
+    "FragBART (0.60,0.75)",
+    "SAFE-GPT",
+    "GenMol",
+    "SELF-BART reconstruction",
+    "VAE",
+    "AAE",
+    "MolGPT",
+    "SMILES-LSTM"
+  ],
+  "per_seed_source": "results/table2_panel_a_per_seed.csv",
+  "generation_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "/data/mpenmats/fragberta/paper/checkpoint060060_revision_2026-12-07/table3/mask075/per_case_outputs.jsonl",
+  "n_records": 2500,
+  "attachment_identity": "unmatched SAFE ring numbers become unlabeled dummy atoms; canonical SMILES ignores their original numbers",
+  "decoded_population": "BRICS fragments of the decoded largest component",
+  "recovery_denominator": "all 500 cases; invalid largest components score 0",
+  "tanimoto": "maximum Morgan Tanimoto, radius 2 and 2048 bits, from each withheld fragment to the decoded fragments; mean over all withheld fragments; invalid outputs contribute 0",
+  "levels": [
+    {
+      "mask_fraction": 0.15,
+      "n_cases": 500,
+      "masked_fragment_recovery": 0.0505,
+      "fragment_tanimoto": 0.18066861774269682,
+      "mean_masked_fragments_per_case": 1.57,
+      "n_masked_fragments": 785,
+      "n_invalid": 40,
+      "whole_molecule_exact_safe": 0.0,
+      "whole_molecule_graph_equivalent": 0.002,
+      "fragment_recovery_ge_graph_equivalent": true
+    },
+    {
+      "mask_fraction": 0.3,
+      "n_cases": 500,
+      "masked_fragment_recovery": 0.06439047619047619,
+      "fragment_tanimoto": 0.2294968197025184,
+      "mean_masked_fragments_per_case": 2.252,
+      "n_masked_fragments": 1126,
+      "n_invalid": 39,
+      "whole_molecule_exact_safe": 0.0,
+      "whole_molecule_graph_equivalent": 0.002,
+      "fragment_recovery_ge_graph_equivalent": true
+    },
+    {
+      "mask_fraction": 0.45,
+      "n_cases": 500,
+      "masked_fragment_recovery": 0.10364761904761904,
+      "fragment_tanimoto": 0.2851963306466214,
+      "mean_masked_fragments_per_case": 2.846,
+      "n_masked_fragments": 1423,
+      "n_invalid": 24,
+      "whole_molecule_exact_safe": 0.0,
+      "whole_molecule_graph_equivalent": 0.0,
+      "fragment_recovery_ge_graph_equivalent": true
+    },
+    {
+      "mask_fraction": 0.6,
+      "n_cases": 500,
+      "masked_fragment_recovery": 0.11314761904761904,
+      "fragment_tanimoto": 0.3158668063964152,
+      "mean_masked_fragments_per_case": 3.39,
+      "n_masked_fragments": 1695,
+      "n_invalid": 10,
+      "whole_molecule_exact_safe": 0.002,
+      "whole_molecule_graph_equivalent": 0.002,
+      "fragment_recovery_ge_graph_equivalent": true
+    },
+    {
+      "mask_fraction": 0.75,
+      "n_cases": 500,
+      "masked_fragment_recovery": 0.1854105339105339,
+      "fragment_tanimoto": 0.42820165366961793,
+      "mean_masked_fragments_per_case": 4.138,
+      "n_masked_fragments": 2069,
+      "n_invalid": 4,
+      "whole_molecule_exact_safe": 0.004,
+      "whole_molecule_graph_equivalent": 0.004,
+      "fragment_recovery_ge_graph_equivalent": true
+    }
+  ]
+}

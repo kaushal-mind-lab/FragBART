@@ -1,0 +1,11 @@
+{
+  "selection_reference": "validation",
+  "selection_metric": "lowest unrounded hierarchical mean raw FCD",
+  "selected_condition": "pfull060_mask075",
+  "p_full": 0.6,
+  "mask_fraction": 0.75,
+  "raw_fcd_validation_mean": 0.5580396908644522,
+  "raw_fcd_validation_sample_sd": 0.007817977049079664,
+  "test_data_used_for_selection": false,
+  "hierarchy": "generation seeds averaged within checkpoint, then training-seed means summarized"
+}

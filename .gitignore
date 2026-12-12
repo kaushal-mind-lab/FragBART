@@ -1,0 +1,37 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+.env
+.venv/
+venv/
+wandb/
+
+*.log
+*.tmp
+*.tmp.*
+
+# External data and generated streams
+data/
+external/
+**/pools/
+**/prepared_windows/
+**/metrics/
+**/genuine_results/
+**/cache/
+**/queue_gpu*.json
+**/experiment_registry.json
+**/PROTOCOL.json
+**/preparation_status.json
+**/*_status.json
+**/generation_audit.json
+
+# Model artifacts
+*.ckpt
+*.pt
+*.pth
+*.safetensors

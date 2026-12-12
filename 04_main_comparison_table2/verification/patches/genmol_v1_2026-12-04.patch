@@ -1,0 +1,55 @@
+diff --git a/scripts/train.py b/scripts/train.py
+index 441f3de..c195510 100644
+--- a/scripts/train.py
++++ b/scripts/train.py
+@@ -44,6 +44,9 @@ def train(config):
+     if config.training.get('use_bracket_safe'):
+         config.model.vocab_size += 2
+ 
++    # Local reproducibility patch: the released script did not seed model,
++    # sampler, or DataLoader RNGs. The study supplies ``+seed=42`` explicitly.
++    L.seed_everything(config.seed, workers=True)
+     model = GenMol(config)
+     ckpt_path = get_last_checkpoint(config.callback.dirpath)
+     
+diff --git a/src/genmol/utils/utils_data.py b/src/genmol/utils/utils_data.py
+index 080a7fd..0bd3ba3 100644
+--- a/src/genmol/utils/utils_data.py
++++ b/src/genmol/utils/utils_data.py
+@@ -60,7 +60,15 @@ class Collator:
+         return batch
+     
+ 
+-class UserDataset(datasets.Dataset):
++class UserDataset(torch.utils.data.Dataset):
++    """One newline-delimited SAFE record per map-style dataset example.
++
++    Local reproducibility patch: the released implementation inherited the
++    Hugging Face vector ``__getitems__`` path and used a constant-key dict
++    comprehension, which converted the final selected SAFE string into a batch
++    of characters.  Scalar map-style indexing is what PyTorch's DataLoader
++    expects here and preserves the intended complete-molecule records.
++    """
+     def __init__(self, data_path):
+         with open(data_path) as f:
+             self.safe_list = f.readlines()
+@@ -69,8 +77,10 @@ class UserDataset(datasets.Dataset):
+     def __len__(self):
+         return len(self.safe_list)
+ 
+-    def __getitem__(self, indices):
+-        return {'input': self.safe_list[i] for i in indices}
++    def __getitem__(self, index):
++        if not isinstance(index, int):
++            raise TypeError("UserDataset requires a scalar integer index")
++        return {'input': self.safe_list[index]}
+     
+ 
+ def get_dataloader(config):
+@@ -92,4 +102,4 @@ def get_dataloader(config):
+         num_workers=config.loader.num_workers,
+         pin_memory=config.loader.pin_memory,
+         shuffle=True,
+-        persistent_workers=True)
+\ No newline at end of file
++        persistent_workers=True)

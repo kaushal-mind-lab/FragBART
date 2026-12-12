@@ -1,0 +1,27 @@
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311"]
+include = '\.pyi?$'
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "--verbose --color=yes"
+testpaths = [
+  "04_main_comparison_table2/two_window",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+exclude = [".git"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "C4", "SIM", "RET"]
+ignore = ["E501", "E722", "E731", "F401"]
+
+[tool.ruff.lint.per-file-ignores]
+"01_data_preparation/*.py" = ["E402"]
+"02_pretraining/*.py" = ["E402"]
+"03_generation_25condition_grid/*.py" = ["E402"]
+"04_main_comparison_table2/**/*.py" = ["E402"]
+"05_fragment_reconstruction_table3/*.py" = ["E402"]
